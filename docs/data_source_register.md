@@ -1,0 +1,75 @@
+
+# Data Source Register
+
+## 1. World Bank – World Development Indicators
+
+**Source:** World Bank, World Development Indicators (WDI)
+
+**Country:** Tanzania (TZA)
+
+**API:** https://api.worldbank.org/v2
+
+**Source ID:** 2 (World Development Indicators)
+
+**Collection period:** 1970–2025
+
+**Collection date:** 5 December 2026
+
+**Access method:** World Bank API V2
+
+**Raw data location:** `data/raw/world_bank/`
+
+**Processed data location:** `data/processed/world_bank/`
+
+### Indicators collected
+
+| Indicator code | Indicator | Available years |
+|---|---|---|
+| NY.GDP.MKTP.KD.ZG | GDP growth (annual %) | 1970–2025 |
+| NY.GDP.PCAP.KD.ZG | GDP per capita growth (annual %) | 1970–2025 |
+| NY.GDP.MKTP.KD | GDP (constant US$) | 1970–2025 |
+| FP.CPI.TOTL.ZG | Inflation, consumer prices (annual %) | 1970–2025 |
+| BX.KLT.DINV.WD.GD.ZS | FDI net inflows (% of GDP) | 1970–2025 |
+| NE.TRD.GNFS.ZS | Trade (% of GDP) | 1990–2025 |
+| SL.UEM.TOTL.ZS | Unemployment, total (% of labour force) | 1991–2025 |
+| SI.POV.NAHC | Poverty headcount ratio at national poverty lines | 1991, 2000, 2007, 2011, 2018 |
+| SI.POV.GINI | Gini index | 1991, 2000, 2007, 2011, 2018 |
+
+### Collection and quality audit
+
+- Total records: 504
+- Indicators: 9
+- Duplicate records: 0
+- Country consistency: Passed
+- Year range: Passed
+- Numeric values: Passed
+- Missing values: 143
+- Source values modified: No
+
+### Research use
+
+The WDI dataset will support national-level descriptive analysis of Tanzania's economic growth and macroeconomic trends.
+
+The poverty headcount and Gini indicators will be retained as survey-year observations. Missing years will not be interpolated.
+
+WDI monetary poverty estimates will not be treated as equivalent to the Alkire–Foster multidimensional poverty measure.
+
+The WDI dataset will not be merged directly with household survey records for household-level machine learning.
+
+### Limitations and pending checks
+
+1. Verify indicator definitions and measurement units using official World Bank metadata.
+2. Investigate the unusually negative GDP and GDP per capita growth observations in 1970.
+3. Verify the status and data vintage of 2025 observations.
+4. Confirm the definition and source of the unemployment series.
+5. Retain survey-year poverty and inequality observations without interpolation.
+
+### Reproducibility
+
+Collection script: `scripts/download_world_bank.py`
+
+Quality audit script: `scripts/audit_world_bank.py`
+
+Processed long-format file: `tanzania_wdi_long.csv`
+
+Processed wide-format file: `tanzania_wdi_wide.csv`
