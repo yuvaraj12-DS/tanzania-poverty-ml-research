@@ -32,3 +32,5 @@ outputs/
 .vscode/
 .DS_Store
 Thumbs.db
+# Local research reference documents
+/references/
