@@ -109,3 +109,49 @@ Limitations:
 Completeness checks do not independently validate the reported
 values. FDI outflow values, particularly zero observations, require
 further review before interpretation.
+### UN Global SDG Indicators Database
+
+Collection date: 6 December 2026
+
+Source: United Nations Statistics Division
+Database: https://unstats.un.org/sdgs/indicators/en/
+API: https://unstats.un.org/SDGAPI/v1/sdg
+
+Country: United Republic of Tanzania
+M49 country code: 834
+
+Catalogue:
+- 251 indicators
+- 713 unique series requested
+- 513 series returned observations
+- 200 series without observations for Tanzania
+
+Coverage: 1980–2026
+
+Data preparation:
+- Original series-level API observations: 13,782
+- Unique observations after separating indicator associations: 12,394
+- Indicator-to-series mapping records: 564
+- Missing values in prepared observations: 435
+- Conflicting measurement fields in repeated observation groups: 0
+
+Candidate screening:
+- 76 candidate series
+- 41 candidate indicators
+- Selected using relevant poverty, nutrition, health, education,
+  water, sanitation, energy, employment and inequality targets.
+
+Files:
+- Raw catalogue: data/raw/un_sdg/
+- Raw API responses: data/raw/un_sdg/series_api_responses/
+- Prepared observations: data/processed/un_sdg/tanzania_sdg_unique_observations.csv
+- Indicator mapping: data/processed/un_sdg/tanzania_sdg_indicator_mapping.csv
+- Preparation audit: data/processed/un_sdg/tanzania_sdg_preparation_audit.csv
+- Candidate shortlist: data/processed/un_sdg/tanzania_sdg_candidate_shortlist.csv
+
+Limitations:
+The observations have varying coverage and frequency. Candidate
+indicators require individual review before analytical use. Some
+series overlap with World Bank WDI indicators. National SDG
+observations are contextual data and must not be treated as
+household-level variables.
